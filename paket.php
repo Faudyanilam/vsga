@@ -1,0 +1,199 @@
+<?php
+include "koneksi.php";
+
+if(isset($_POST["submit"])){
+    $nama = $_POST["nama"];
+    $nomor_telp = $_POST["nomor_telp"];
+    $email = $_POST["email"];
+    $alamat = $_POST["alamat"];
+    $jumlah = $_POST["jumlah"];
+    $tanggal_pemesanan = $_POST["tanggal_pemesanan"];
+    $paket = $_POST["paket"];
+
+    // Menentukan harga berdasarkan paket
+    if($paket == "Jelajah Santai") {
+      $harga = 3000000 * $jumlah;
+    } elseif($paket == "Jelajah Eksplorasi") {
+        $harga = 4000000 * $jumlah;
+    } else {
+        $harga = 0;
+    }
+
+    // Menyimpan data ke database
+    $sql = "INSERT INTO paket_liburan (nama, nomor_telp, email, alamat, jumlah, tanggal_pemesanan, paket, harga) 
+            VALUES('$nama', '$nomor_telp', '$email', '$alamat', '$jumlah', '$tanggal_pemesanan', '$paket', '$harga')";
+    $result = mysqli_query($koneksi, $sql);
+
+    if($result){
+        echo "<script>alert('Data berhasil ditambahkan');
+        window.location='modifikasi.php'</script>";
+    } else {
+        echo "<script>alert('Data gagal ditambahkan!');
+        window.location='paket.php'</script>";
+    }
+}
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <title>Kunjungi - Pemesanan</title>
+  <link rel="stylesheet" href="vendors/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="vendors/fontawesome/css/all.min.css">
+  <link rel="stylesheet" href="vendors/themify-icons/themify-icons.css">
+  <link rel="stylesheet" href="vendors/linericon/style.css">
+  <link rel="stylesheet" href="vendors/owl-carousel/owl.theme.default.min.css">
+  <link rel="stylesheet" href="vendors/owl-carousel/owl.carousel.min.css">
+  <link rel="stylesheet" href="vendors/flat-icon/font/flaticon.css">
+  <link rel="stylesheet" href="vendors/nice-select/nice-select.css">
+  <link rel="stylesheet" href="css/style.css">
+
+</head>
+<body class="">
+
+  <!--================ Header =================-->
+  <header class="header_area">
+    <div class="main_menu">
+      <nav class="navbar navbar-expand-lg navbar-light">
+        <div class="container box_1620 justify-content-center">
+          <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="nav navbar-nav menu_nav">
+              <li class="nav-item"><a class="nav-link" href="index.php">Beranda</a></li> 
+              <li class="nav-item active"><a class="nav-link" href="produk.php">Paket Wisata</a></li> 
+              <li class="nav-item"><a class="nav-link" href="destinasi.php">Informasi Destinasi</a></li> 
+              <li class="nav-item"><a class="nav-link" href="kegiatan.php">Kumpulan Kegiatan</a></li> 
+              <li class="nav-item"><a class="nav-link" href="ulasan.php">Ulasan</a></li> 
+            </ul>
+          </div> 
+        </div>
+      </nav>
+    </div>
+  </header>
+  <!--================ Header =================-->
+
+  <!--================ Form Pemesanan Paket =================-->
+  <section class="section-padding bg-gray">
+    <div class="container">
+      <div class="section-intro text-center">
+      <h2>Form Pemesanan Paket</h2>
+      <p>Siap untuk berpetualang? Yuk, isi form ini dan jadikan liburan impianmu kenyataan!</p>
+      <br/>
+      <form class="search-form" method="post">
+            <div class="form-group text-left">
+              <label>Nama <span style="color: red;">*</span></label>
+                <div class="input-group">
+                  <input type="text" class="form-control" placeholder="Masukan Nama Anda" name="nama" required>
+                </div>
+            </div>
+            <div class="form-group text-left">
+              <label>Nomor Telephone <span style="color: red;">*</span></label>
+                <div class="input-group">
+                  <input type="text" class="form-control" placeholder="Masukan Nomor Telephone Anda" name="nomor_telp" required>
+                </div>
+            </div>
+            <div class="form-group text-left">
+              <label>Email <span style="color: red;">*</span></label>
+                <div class="input-group">
+                  <input type="email" class="form-control" placeholder="Masukan Email Anda" name="email" required>
+                </div>
+            </div>
+            <div class="form-group text-left">
+              <label>Alamat <span style="color: red;">*</span></label>
+                <div class="input-group">
+                  <input type="textarea" class="form-control" placeholder="Masukan Alamat Anda" name="alamat" required>
+                </div>
+            </div>
+            <div class="form-group text-left">
+              <label>Peserta <span style="color: red;">*</span></label>
+                <div class="input-group">
+                  <input type="number" class="form-control" placeholder="Masukan Jumlah Orang Dalam Paket Anda" name="jumlah" required>
+                </div>
+            </div>
+            <div class="form-group text-left">
+              <label>Tanggal Pemesanan <span style="color: red;">*</span></label>
+                <div class="input-group">
+                  <input type="date" class="form-control" name="tanggal_pemesanan" required>
+                  <div class="input-group-append">
+                    <span class="input-group-text"><i class="ti-notepad"></i></span>
+                  </div>
+                </div>
+            </div>
+            <div class="form-group text-left">
+              <label>Paket Liburan <span style="color: red;">*</span></label>
+                <select class="form-control" name="paket" required>
+                  <option value="" disabled selected>Pilih Paket</option>
+                  <option value="Jelajah Santai">Jelajah Santai</option>
+                  <option value="Jelajah Eksplorasi">Jelajah Eksplorasi</option>
+                </select>
+            </div>
+            <div class="form-group">
+              <a class="button" href="modifikasi.php" style="margin-right: 5px;">Lihat Data</a>
+              <button class="button border-0 mt-3" type="submit" name="submit" style="background-color: green; color: white;">Kirim</button>
+            </div>
+        </form>
+      </div>
+    </div>
+  </section>
+  <!--================ Form Pemesanan Paket =================-->
+
+  <!-- ================ Footer ================= -->
+  <footer class="footer-area">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-3  col-md-6 col-sm-6">
+          <div class="single-footer-widget">
+            <h6>Portal Wisata Generasi Petualang Batam</h6>
+            <p>
+            Selamat datang di Portal Wisata Generasi Petualang Batam, tempatnya para petualang muda menemukan destinasi seru dan spot-spot hits di Batam! Kami siap menemani setiap langkah petualanganmu.</p>
+          </div>
+        </div>
+        <div class="col-lg-6 col-md-12 col-sm-12">
+          <div class="single-footer-widget">
+            <h6>Navigasi Link</h6>
+            <div class="row">
+              <div class="col">
+                <ul>
+                  <li><a href="index.php">Beranda</a></li>
+                  <li><a href="produk.php">Paket Wisata</a></li>
+                  <li><a href="destinasi.php">Informasi Destinasi</a></li>
+                  <li><a href="kegiatan.php">Kumpulan Kegiatan</a></li>
+                  <li><a href="ulasan.php">Ulasan</a></li>
+                </ul>
+              </div>
+            </div>							
+          </div>
+        </div>							
+      </div>
+      <div class="footer-bottom">
+        <div class="row align-items-center">
+          <p class="col-lg-8 col-sm-12 footer-text m-0 text-center text-lg-left">This website is made with <i class="fa fa-heart" aria-hidden="true"></i> by <a href="https://getbootstrap.com/" target="_blank">Bootstrap</a> and <a href="https://colorlib.com" target="_blank">Colorlib</a></p>
+          <div class="col-lg-4 col-sm-12 footer-social text-center text-lg-right">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <!-- ================ Footer ================= -->
+
+  <script src="vendors/jquery/jquery-3.2.1.min.js"></script>
+  <script src="vendors/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="vendors/owl-carousel/owl.carousel.min.js"></script>
+  <script src="vendors/nice-select/jquery.nice-select.min.js"></script>
+  <script src="js/jquery.ajaxchimp.min.js"></script>
+  <script src="js/mail-script.js"></script>
+  <script src="js/skrollr.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
